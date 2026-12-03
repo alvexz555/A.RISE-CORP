@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const PIX_KEY = "0fec9f1a-698f-46b9-9a8f-533ed1aaa298";
+  const PIX_KEY = "4dd03a5e-955d-402d-8116-c3e2ed4beff5";
   const PROCESSING_STEP_DURATION = 950;
   const PROCESSING_STEPS = [
     "Iniciando consulta",
