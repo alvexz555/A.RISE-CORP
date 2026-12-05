@@ -43,7 +43,7 @@
 .pix-logo-img { height: 36px; width: auto; display: block; }
 .pix-logo-rise { color: var(--pix-red); font-size: 1.35rem; font-weight: 850; letter-spacing: -0.05em; text-shadow: 0 0 18px rgb(237 69 69 / .55); }
 .pix-logo span { color: var(--pix-red); }
-.pix-header-label { color: var(--pix-muted); font-size: .7rem; letter-spacing: .14em; }
+.pix-header-label { color: var(--pix-muted); font-size: .7rem; letter-spacing: .14em; text-align: center; }
 
 .pix-content {
   display: grid;
