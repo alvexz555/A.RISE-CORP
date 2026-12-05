@@ -40,15 +40,15 @@
   const warkoWalker = document.querySelector("[data-warko-walker]");
   const warkoBubble = document.querySelector("[data-warko-bubble]");
   const warkoPhrases = [
-    "E aí, mano!",
-    "Eu sou o warko, mascote da A.RISE!",
-    "Já jogou ON RED hoje?",
-    "A.RISE é um universo, não um projeto só.",
-    "Clica em mim de novo, vai.",
-    "Meu dono tem um pijama parecido comigo.",
+    "E aí, mano! 👋",
+    "Eu sou o warko, mascote da A.RISE! 🦖",
+    "Já jogou ON RED hoje? 🎮",
+    "A.RISE é um universo, não um projeto só. 🔥",
+    "Clica em mim de novo, vai. 👆",
+    "Meu dono tem um pijama parecido comigo. 😴",
     "O shape tá em dia 😌",
-    "Ouww você é novo por aqui?",
-    "Já conheceu o catálogo PXT?"
+    "Ouww você é novo por aqui? 👀",
+    "Já conheceu o catálogo PXT? 🎧"
   ];
 
   let processingTimer = null;
