@@ -292,28 +292,39 @@
       };
       const easeInOut = (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       // O relogio e o proprio video (currentTime): o JS nunca sai do ritmo.
-      // Linha do tempo do video (10s): 0-1.5s acena parado, 1.5-4s anda pra
-      // direita, 4-6s posa flexionando parado, 6-8.5s volta andando pra
-      // esquerda (o video ja vira sozinho), 8.5-10s acena de novo no inicio.
-      // O fim e igual ao comeco, entao o loop nao tem corte.
+      // Linha do tempo medida quadro a quadro no MESMO video (10s):
+      // 0-0.8s acena parado, 0.8-4.2s anda pra direita (passos de verdade),
+      // 4.2-5.3s posa flexionando parado, 5.3-7.5s gira no lugar (de costas
+      // em 6.0-6.5s, de lado em 7.0s), 7.5-10s posa/acena parado.
+      // Regra: o JS so move o warko enquanto as pernas andam (0.8-4.2s).
+      // Fora disso ele fica parado onde esta. Na volta pro inicio nao ha
+      // deslizamento: ele some em fade no fim do video e reaparece em fade
+      // no comeco, ja na esquerda.
       const moveWalker = () => {
         const t = walkerVideo ? walkerVideo.currentTime || 0 : 0;
         const maxX = Math.max(window.innerWidth - 84, 0);
         let walkerX = 0;
-        if (t < 1.5) walkerX = 0;
-        else if (t < 4.0) walkerX = maxX * easeInOut((t - 1.5) / 2.5);
-        else if (t < 6.0) walkerX = maxX;
-        else if (t < 8.5) walkerX = maxX * (1 - easeInOut((t - 6.0) / 2.5));
-        else walkerX = 0;
+        if (t < 0.8) walkerX = 0;
+        else if (t < 4.2) walkerX = maxX * easeInOut((t - 0.8) / 3.4);
+        else walkerX = maxX;
+        let walkerOpacity = 1;
+        if (t > 9.4) walkerOpacity = Math.max(0, 1 - (t - 9.4) / 0.6);
+        else if (t < 0.6) walkerOpacity = Math.min(1, t / 0.6);
         warkoWalker.style.transform = "translateX(" + walkerX + "px)";
+        warkoWalker.style.opacity = String(walkerOpacity);
         if (warkoBubble && !warkoBubble.hidden) {
           const shift = walkerX < 100 ? 50 : walkerX > window.innerWidth - 190 ? -50 : 0;
           warkoBubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
         }
         drawWalker();
+        if (walkerVideo && walkerVideo.currentTime >= 9.95) {
+          walkerVideo.currentTime = 0;
+          walkerVideo.play().catch(() => {});
+        }
         window.requestAnimationFrame(moveWalker);
       };
-      if (walkerVideo) walkerVideo.play().catch(() => {});
+
+      if (walkerVideo) { walkerVideo.loop = false; walkerVideo.play().catch(() => {}); }
       window.requestAnimationFrame(moveWalker);
       warkoWalker.addEventListener("click", () => {
         if (!warkoBubble) return;
