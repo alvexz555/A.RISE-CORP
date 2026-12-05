@@ -273,47 +273,47 @@
     document.querySelectorAll("[data-open-portfolio]").forEach((button) => button.addEventListener("click", openPortfolio));
     if (warkoWalker) {
       const walkerVideo = document.querySelector("[data-warko-video]");
-      const walkerWalkMs = 4000;
-      const walkerPoseMs = 3000;
-      let walkerX = 0;
-      let walkerDirection = 1;
-      let walkerPhase = "walk";
-      let walkerPhaseStart = null;
-      let walkerStartX = 0;
-      let walkerTargetX = Math.max(window.innerWidth - 84, 0);
-      const moveWalker = (timestamp) => {
-        if (walkerPhaseStart === null) {
-          walkerPhaseStart = timestamp;
-          if (walkerVideo) { walkerVideo.currentTime = 0; walkerVideo.play().catch(() => {}); }
+      const walkerCanvas = document.querySelector("[data-warko-canvas]");
+      const walkerCtx = walkerCanvas ? walkerCanvas.getContext("2d", { willReadFrequently: true }) : null;
+      // Tira o preto do video quadro a quadro (chroma key): o preto vira
+      // transparencia de verdade, nao mistura. O oculos escuro fica, porque
+      // a lente tem vermelho/laranja bem acima do limiar do preto.
+      const drawWalker = () => {
+        if (!walkerVideo || !walkerCtx || walkerVideo.readyState < 2) return;
+        walkerCtx.drawImage(walkerVideo, 0, 0, walkerCanvas.width, walkerCanvas.height);
+        const frame = walkerCtx.getImageData(0, 0, walkerCanvas.width, walkerCanvas.height);
+        const d = frame.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const m = Math.max(d[i], d[i + 1], d[i + 2]);
+          if (m < 28) d[i + 3] = 0;
+          else if (m < 65) d[i + 3] = Math.round((m - 28) / 37 * 255);
         }
+        walkerCtx.putImageData(frame, 0, 0);
+      };
+      const easeInOut = (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      // O relogio e o proprio video (currentTime): o JS nunca sai do ritmo.
+      // Linha do tempo do video (10s): 0-1.5s acena parado, 1.5-4s anda pra
+      // direita, 4-6s posa flexionando parado, 6-8.5s volta andando pra
+      // esquerda (o video ja vira sozinho), 8.5-10s acena de novo no inicio.
+      // O fim e igual ao comeco, entao o loop nao tem corte.
+      const moveWalker = () => {
+        const t = walkerVideo ? walkerVideo.currentTime || 0 : 0;
         const maxX = Math.max(window.innerWidth - 84, 0);
-        const elapsed = timestamp - walkerPhaseStart;
-        if (walkerPhase === "walk") {
-          const progress = Math.min(elapsed / walkerWalkMs, 1);
-          walkerX = walkerStartX + (walkerTargetX - walkerStartX) * progress;
-          if (progress >= 1) {
-            walkerPhase = "pose";
-            walkerPhaseStart = timestamp;
-            if (walkerVideo) { walkerVideo.currentTime = 5.5; walkerVideo.play().catch(() => {}); }
-          }
-        } else {
-          walkerX = walkerTargetX;
-          if (elapsed >= walkerPoseMs) {
-            walkerDirection = walkerDirection === 1 ? -1 : 1;
-            walkerStartX = walkerTargetX;
-            walkerTargetX = walkerDirection === 1 ? maxX : 0;
-            walkerPhase = "walk";
-            walkerPhaseStart = timestamp;
-            if (walkerVideo) { walkerVideo.currentTime = 0; walkerVideo.play().catch(() => {}); }
-          }
-        }
-        warkoWalker.style.transform = "translateX(" + walkerX + "px) scaleX(" + walkerDirection + ")";
+        let walkerX = 0;
+        if (t < 1.5) walkerX = 0;
+        else if (t < 4.0) walkerX = maxX * easeInOut((t - 1.5) / 2.5);
+        else if (t < 6.0) walkerX = maxX;
+        else if (t < 8.5) walkerX = maxX * (1 - easeInOut((t - 6.0) / 2.5));
+        else walkerX = 0;
+        warkoWalker.style.transform = "translateX(" + walkerX + "px)";
         if (warkoBubble && !warkoBubble.hidden) {
           const shift = walkerX < 100 ? 50 : walkerX > window.innerWidth - 190 ? -50 : 0;
           warkoBubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
         }
+        drawWalker();
         window.requestAnimationFrame(moveWalker);
       };
+      if (walkerVideo) walkerVideo.play().catch(() => {});
       window.requestAnimationFrame(moveWalker);
       warkoWalker.addEventListener("click", () => {
         if (!warkoBubble) return;
