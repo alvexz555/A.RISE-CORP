@@ -360,6 +360,13 @@
       // que todas ja apareceram o baralho e embaralhado de novo. O timer
       // anterior e cancelado a cada clique, pra nao sumir no meio da
       // leitura, e o balao fica 4,5s.
+      // CTA do balao: so a frase do INEVITAVEL leva pra algum lugar.
+      // Clicar no balao abre o site do projeto; clicar no warko continua
+      // as frases normalmente.
+      const warkoPhraseLinks = {
+        "Conheça INEVITÁVEL antes de todo mundo. 🐗": "https://alvexz555.github.io/inevitavel-site/"
+      };
+      let warkoCurrentLink = null;
       let warkoBubbleTimer = null;
       let warkoDeck = [];
       const shuffleWarkoDeck = () => {
@@ -376,11 +383,21 @@
         if (!warkoBubble) return;
         if (warkoDeck.length === 0) shuffleWarkoDeck();
         const nextPhrase = warkoDeck.pop();
-        warkoBubble.textContent = warkoPhrases[nextPhrase];
+        warkoCurrentLink = warkoPhraseLinks[warkoPhrases[nextPhrase]] || null;
+        warkoBubble.textContent = warkoPhrases[nextPhrase] + (warkoCurrentLink ? " ↗" : "");
+        if (warkoCurrentLink) warkoBubble.classList.add("warko-bubble--cta");
+        else warkoBubble.classList.remove("warko-bubble--cta");
         warkoBubble.hidden = false;
         if (warkoBubbleTimer !== null) window.clearTimeout(warkoBubbleTimer);
         warkoBubbleTimer = window.setTimeout(() => { warkoBubble.hidden = true; }, 4500);
       });
+      if (warkoBubble) {
+        warkoBubble.addEventListener("click", (event) => {
+          if (!warkoCurrentLink) return;
+          event.stopPropagation();
+          window.open(warkoCurrentLink, "_blank", "noopener");
+        });
+      }
     }
 
     showScreen("intro");
