@@ -48,7 +48,24 @@
     "Meu dono tem um pijama parecido comigo. 😴",
     "O shape tá em dia 😌",
     "Ouww você é novo por aqui? 👀",
-    "Já conheceu o catálogo PXT? 🎧"
+    "Já conheceu o catálogo PXT? 🎧",
+    "Eu não sou um dinossauro qualquer, sou patrimônio da A.RISE. 😎",
+    "Não pergunta minha idade, pergunta meu nível. 🦖",
+    "Estou trabalhando... mentalmente. 🫠",
+    "Você clicou em mim porque gostou de mim, né? 👀",
+    "Meu criador precisa dormir mais. 😴",
+    "Eu pareço tranquilo, mas tenho muita energia. ⚡",
+    "Você de novo? Gostei de você. 👀",
+    "Estou de olho em você. Literalmente. 👁️",
+    "Aceito pagamentos em folhas. 🍃",
+    "Não sou fofo, sou intimidador. 😤",
+    "Cadê meu intervalo? 🥱",
+    "Se eu fosse humano, provavelmente seria preguiçoso. 🛌",
+    "A.RISE não para de crescer. 📈",
+    "Grandes ideias começam pequenas. 🌱",
+    "Um universo inteiro cabe em uma ideia. 🌌",
+    "Criar, errar, reconstruir e continuar. 🔥",
+    "Eu sou pequeno, mas meu universo é enorme. 🦖"
   ];
 
   let processingTimer = null;
