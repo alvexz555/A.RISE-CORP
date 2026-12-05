@@ -272,6 +272,22 @@
     document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
     document.querySelectorAll("[data-open-portfolio]").forEach((button) => button.addEventListener("click", openPortfolio));
     if (warkoWalker) {
+      let walkerX = 0;
+      let walkerDirection = 1;
+      let walkerLastTime = null;
+      const walkerSpeed = 90;
+      const moveWalker = (timestamp) => {
+        if (walkerLastTime === null) walkerLastTime = timestamp;
+        const delta = Math.min((timestamp - walkerLastTime) / 1000, 0.05);
+        walkerLastTime = timestamp;
+        const maxX = Math.max(window.innerWidth - 84, 0);
+        walkerX += walkerDirection * walkerSpeed * delta;
+        if (walkerX >= maxX) { walkerX = maxX; walkerDirection = -1; }
+        if (walkerX <= 0) { walkerX = 0; walkerDirection = 1; }
+        warkoWalker.style.transform = "translateX(" + walkerX + "px) scaleX(" + walkerDirection + ")";
+        window.requestAnimationFrame(moveWalker);
+      };
+      window.requestAnimationFrame(moveWalker);
       warkoWalker.addEventListener("click", () => {
         if (!warkoBubble) return;
         warkoBubble.textContent = warkoPhrases[Math.floor(Math.random() * warkoPhrases.length)];

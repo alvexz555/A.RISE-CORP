@@ -677,8 +677,8 @@ h1 span {
 .warko-inspiration .portfolio-card{margin-bottom:16px}
 
 /* mini warko caminhando pela página */
-.warko-walker{position:fixed;left:0;bottom:12px;z-index:999;width:72px;height:auto;background:none;border:0;padding:0;cursor:pointer;animation:warko-walk 10s linear infinite}
-.warko-walker img{display:block;width:72px;height:auto;border-radius:12px;animation:warko-bob .45s ease-in-out infinite alternate}
+.warko-walker{position:fixed;left:0;bottom:12px;z-index:999;width:72px;height:auto;background:transparent;border:0;padding:0;cursor:pointer;will-change:transform}
+.warko-walker img{display:block;width:72px;height:auto;border-radius:0;background:transparent;mix-blend-mode:screen;animation:warko-bob .35s ease-in-out infinite alternate}
 .warko-bubble{position:absolute;left:70px;bottom:56px;white-space:nowrap;background:#fff;color:#09090b;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 @keyframes warko-walk{0%{transform:translateX(0) scaleX(1)}49%{transform:translateX(calc(100vw - 84px)) scaleX(1)}50%{transform:translateX(calc(100vw - 84px)) scaleX(-1)}99%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
 @keyframes warko-bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
