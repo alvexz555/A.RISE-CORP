@@ -272,19 +272,46 @@
     document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
     document.querySelectorAll("[data-open-portfolio]").forEach((button) => button.addEventListener("click", openPortfolio));
     if (warkoWalker) {
+      const walkerVideo = document.querySelector("[data-warko-video]");
+      const walkerWalkMs = 4000;
+      const walkerPoseMs = 3000;
       let walkerX = 0;
       let walkerDirection = 1;
-      let walkerLastTime = null;
-      const walkerSpeed = 90;
+      let walkerPhase = "walk";
+      let walkerPhaseStart = null;
+      let walkerStartX = 0;
+      let walkerTargetX = Math.max(window.innerWidth - 84, 0);
       const moveWalker = (timestamp) => {
-        if (walkerLastTime === null) walkerLastTime = timestamp;
-        const delta = Math.min((timestamp - walkerLastTime) / 1000, 0.05);
-        walkerLastTime = timestamp;
+        if (walkerPhaseStart === null) {
+          walkerPhaseStart = timestamp;
+          if (walkerVideo) { walkerVideo.currentTime = 0; walkerVideo.play().catch(() => {}); }
+        }
         const maxX = Math.max(window.innerWidth - 84, 0);
-        walkerX += walkerDirection * walkerSpeed * delta;
-        if (walkerX >= maxX) { walkerX = maxX; walkerDirection = -1; }
-        if (walkerX <= 0) { walkerX = 0; walkerDirection = 1; }
+        const elapsed = timestamp - walkerPhaseStart;
+        if (walkerPhase === "walk") {
+          const progress = Math.min(elapsed / walkerWalkMs, 1);
+          walkerX = walkerStartX + (walkerTargetX - walkerStartX) * progress;
+          if (progress >= 1) {
+            walkerPhase = "pose";
+            walkerPhaseStart = timestamp;
+            if (walkerVideo) { walkerVideo.currentTime = 5.5; walkerVideo.play().catch(() => {}); }
+          }
+        } else {
+          walkerX = walkerTargetX;
+          if (elapsed >= walkerPoseMs) {
+            walkerDirection = walkerDirection === 1 ? -1 : 1;
+            walkerStartX = walkerTargetX;
+            walkerTargetX = walkerDirection === 1 ? maxX : 0;
+            walkerPhase = "walk";
+            walkerPhaseStart = timestamp;
+            if (walkerVideo) { walkerVideo.currentTime = 0; walkerVideo.play().catch(() => {}); }
+          }
+        }
         warkoWalker.style.transform = "translateX(" + walkerX + "px) scaleX(" + walkerDirection + ")";
+        if (warkoBubble && !warkoBubble.hidden) {
+          const shift = walkerX < 100 ? 50 : walkerX > window.innerWidth - 190 ? -50 : 0;
+          warkoBubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
+        }
         window.requestAnimationFrame(moveWalker);
       };
       window.requestAnimationFrame(moveWalker);
