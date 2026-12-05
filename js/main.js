@@ -337,11 +337,26 @@
 
       if (walkerVideo) { walkerVideo.loop = false; walkerVideo.play().catch(() => {}); }
       window.requestAnimationFrame(moveWalker);
+      // Balao: sem repetir a frase anterior e sem timer acumulado.
+      // Antes, cada clique criava um timer novo sem cancelar o antigo:
+      // o timer do clique anterior escondia o balao milissegundos depois
+      // do clique novo. Agora o timer anterior e cancelado e o balao fica
+      // 4,5s, tempo pra ler ate as frases mais longas.
+      let warkoBubbleTimer = null;
+      let warkoLastPhrase = -1;
       warkoWalker.addEventListener("click", () => {
         if (!warkoBubble) return;
-        warkoBubble.textContent = warkoPhrases[Math.floor(Math.random() * warkoPhrases.length)];
+        let nextPhrase = Math.floor(Math.random() * warkoPhrases.length);
+        if (warkoPhrases.length > 1) {
+          while (nextPhrase === warkoLastPhrase) {
+            nextPhrase = Math.floor(Math.random() * warkoPhrases.length);
+          }
+        }
+        warkoLastPhrase = nextPhrase;
+        warkoBubble.textContent = warkoPhrases[nextPhrase];
         warkoBubble.hidden = false;
-        window.setTimeout(() => { warkoBubble.hidden = true; }, 3000);
+        if (warkoBubbleTimer !== null) window.clearTimeout(warkoBubbleTimer);
+        warkoBubbleTimer = window.setTimeout(() => { warkoBubble.hidden = true; }, 4500);
       });
     }
 
