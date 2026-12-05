@@ -308,13 +308,14 @@
         if (t < 0.8) walkerX = 0;
         else if (t < 4.2) walkerX = maxX * easeInOut((t - 0.8) / 3.4);
         else walkerX = maxX;
-        // Chamas: 9.2-10s ele e engolido pelo fogo na direita, 0-0.6s ele
-        // ressurge do fogo na esquerda. A chama e filha do walker, entao
+        // Chamas: 8.8-10s ele e engolido pelo fogo na direita, 0-1.2s ele
+        // ressurge do fogo na esquerda. Janela longa de proposito, pra dar
+        // tempo de ver o fogo dancando. A chama e filha do walker, entao
         // acompanha a posicao dele. O canvas some enquanto a chama cresce.
         let walkerOpacity = 1;
         let flameOpacity = 0;
-        if (t > 9.2) { walkerOpacity = Math.max(0, 1 - (t - 9.2) / 0.6); flameOpacity = Math.min(1, (t - 9.2) / 0.6); }
-        else if (t < 0.6) { walkerOpacity = Math.min(1, t / 0.6); flameOpacity = Math.max(0, 1 - t / 0.6); }
+        if (t > 8.8) { walkerOpacity = Math.max(0, 1 - (t - 8.8) / 1.2); flameOpacity = Math.min(1, (t - 8.8) / 1.2); }
+        else if (t < 1.2) { walkerOpacity = Math.min(1, t / 1.2); flameOpacity = Math.max(0, 1 - t / 1.2); }
         warkoWalker.style.transform = "translateX(" + walkerX + "px)";
         if (walkerCanvas) walkerCanvas.style.opacity = String(walkerOpacity);
         if (walkerFlame) walkerFlame.style.opacity = String(flameOpacity);
