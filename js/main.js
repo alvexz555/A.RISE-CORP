@@ -65,7 +65,8 @@
     "Grandes ideias começam pequenas. 🌱",
     "Um universo inteiro cabe em uma ideia. 🌌",
     "Criar, errar, reconstruir e continuar. 🔥",
-    "Eu sou pequeno, mas meu universo é enorme. 🦖"
+    "Eu sou pequeno, mas meu universo é enorme. 🦖",
+    "Conheça INEVITÁVEL antes de todo mundo. 🐗"
   ];
 
   let processingTimer = null;
