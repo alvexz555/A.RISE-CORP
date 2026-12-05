@@ -337,22 +337,27 @@
 
       if (walkerVideo) { walkerVideo.loop = false; walkerVideo.play().catch(() => {}); }
       window.requestAnimationFrame(moveWalker);
-      // Balao: sem repetir a frase anterior e sem timer acumulado.
-      // Antes, cada clique criava um timer novo sem cancelar o antigo:
-      // o timer do clique anterior escondia o balao milissegundos depois
-      // do clique novo. Agora o timer anterior e cancelado e o balao fica
-      // 4,5s, tempo pra ler ate as frases mais longas.
+      // Balao: baralho embaralhado, sem repetir ate passar por todas.
+      // As frases sao sorteadas uma vez, em ordem aleatoria, e so depois
+      // que todas ja apareceram o baralho e embaralhado de novo. O timer
+      // anterior e cancelado a cada clique, pra nao sumir no meio da
+      // leitura, e o balao fica 4,5s.
       let warkoBubbleTimer = null;
-      let warkoLastPhrase = -1;
+      let warkoDeck = [];
+      const shuffleWarkoDeck = () => {
+        warkoDeck = warkoPhrases.map((_, i) => i);
+        for (let i = warkoDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = warkoDeck[i];
+          warkoDeck[i] = warkoDeck[j];
+          warkoDeck[j] = tmp;
+        }
+      };
+      shuffleWarkoDeck();
       warkoWalker.addEventListener("click", () => {
         if (!warkoBubble) return;
-        let nextPhrase = Math.floor(Math.random() * warkoPhrases.length);
-        if (warkoPhrases.length > 1) {
-          while (nextPhrase === warkoLastPhrase) {
-            nextPhrase = Math.floor(Math.random() * warkoPhrases.length);
-          }
-        }
-        warkoLastPhrase = nextPhrase;
+        if (warkoDeck.length === 0) shuffleWarkoDeck();
+        const nextPhrase = warkoDeck.pop();
         warkoBubble.textContent = warkoPhrases[nextPhrase];
         warkoBubble.hidden = false;
         if (warkoBubbleTimer !== null) window.clearTimeout(warkoBubbleTimer);
