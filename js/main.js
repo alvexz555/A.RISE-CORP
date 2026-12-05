@@ -36,6 +36,16 @@
   const impactOverlay = document.querySelector("[data-pix-impact]");
   const experience = document.querySelector(".pix-page");
   const portfolio = document.getElementById("portfolio");
+  const warkoPage = document.getElementById("warko");
+  const warkoWalker = document.querySelector("[data-warko-walker]");
+  const warkoBubble = document.querySelector("[data-warko-bubble]");
+  const warkoPhrases = [
+    "E aí, mano!",
+    "Eu sou o warko, mascote da A.RISE!",
+    "Já jogou ON RED hoje?",
+    "A.RISE é um universo, não um projeto só.",
+    "Clica em mim de novo, vai."
+  ];
 
   let processingTimer = null;
   let impactTimer = null;
@@ -141,9 +151,29 @@
     jokeRevealTimer = null;
     impactTimer = null;
     experience.hidden = true;
+    if (warkoPage) warkoPage.hidden = true;
     portfolio.hidden = false;
     window.scrollTo(0, 0);
     const heading = portfolio.querySelector("h1");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
+  }
+
+  function openWarko() {
+    if (!experience || !portfolio || !warkoPage) return;
+    if (processingTimer !== null) window.clearTimeout(processingTimer);
+    if (impactTimer !== null) window.clearTimeout(impactTimer);
+    if (jokeRevealTimer !== null) window.clearTimeout(jokeRevealTimer);
+    processingTimer = null;
+    jokeRevealTimer = null;
+    impactTimer = null;
+    experience.hidden = true;
+    portfolio.hidden = true;
+    warkoPage.hidden = false;
+    window.scrollTo(0, 0);
+    const heading = warkoPage.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
       heading.focus();
@@ -233,11 +263,22 @@
       event.preventDefault();
       if (!experience || !portfolio) return;
       portfolio.hidden = true;
+      if (warkoPage) warkoPage.hidden = true;
       experience.hidden = false;
       showScreen("donation");
     });
     journeyButton.addEventListener("click", () => showScreen("journey"));
     copyButton.addEventListener("click", copyPixKey);
+    document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
+    document.querySelectorAll("[data-open-portfolio]").forEach((button) => button.addEventListener("click", openPortfolio));
+    if (warkoWalker) {
+      warkoWalker.addEventListener("click", () => {
+        if (!warkoBubble) return;
+        warkoBubble.textContent = warkoPhrases[Math.floor(Math.random() * warkoPhrases.length)];
+        warkoBubble.hidden = false;
+        window.setTimeout(() => { warkoBubble.hidden = true; }, 3000);
+      });
+    }
 
     showScreen("intro");
     console.info("[A.RISE] Experiência Pix inicializada.");
