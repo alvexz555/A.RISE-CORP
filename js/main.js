@@ -274,6 +274,7 @@
     if (warkoWalker) {
       const walkerVideo = document.querySelector("[data-warko-video]");
       const walkerCanvas = document.querySelector("[data-warko-canvas]");
+      const walkerFlame = document.querySelector("[data-warko-flame]");
       const walkerCtx = walkerCanvas ? walkerCanvas.getContext("2d", { willReadFrequently: true }) : null;
       // Tira o preto do video quadro a quadro (chroma key): o preto vira
       // transparencia de verdade, nao mistura. O oculos escuro fica, porque
@@ -298,8 +299,8 @@
       // em 6.0-6.5s, de lado em 7.0s), 7.5-10s posa/acena parado.
       // Regra: o JS so move o warko enquanto as pernas andam (0.8-4.2s).
       // Fora disso ele fica parado onde esta. Na volta pro inicio nao ha
-      // deslizamento: ele some em fade no fim do video e reaparece em fade
-      // no comeco, ja na esquerda.
+      // deslizamento: ele some em chamas no fim do video e ressurge em
+      // chamas no comeco, ja na esquerda.
       const moveWalker = () => {
         const t = walkerVideo ? walkerVideo.currentTime || 0 : 0;
         const maxX = Math.max(window.innerWidth - 84, 0);
@@ -307,11 +308,16 @@
         if (t < 0.8) walkerX = 0;
         else if (t < 4.2) walkerX = maxX * easeInOut((t - 0.8) / 3.4);
         else walkerX = maxX;
+        // Chamas: 9.2-10s ele e engolido pelo fogo na direita, 0-0.6s ele
+        // ressurge do fogo na esquerda. A chama e filha do walker, entao
+        // acompanha a posicao dele. O canvas some enquanto a chama cresce.
         let walkerOpacity = 1;
-        if (t > 9.4) walkerOpacity = Math.max(0, 1 - (t - 9.4) / 0.6);
-        else if (t < 0.6) walkerOpacity = Math.min(1, t / 0.6);
+        let flameOpacity = 0;
+        if (t > 9.2) { walkerOpacity = Math.max(0, 1 - (t - 9.2) / 0.6); flameOpacity = Math.min(1, (t - 9.2) / 0.6); }
+        else if (t < 0.6) { walkerOpacity = Math.min(1, t / 0.6); flameOpacity = Math.max(0, 1 - t / 0.6); }
         warkoWalker.style.transform = "translateX(" + walkerX + "px)";
-        warkoWalker.style.opacity = String(walkerOpacity);
+        if (walkerCanvas) walkerCanvas.style.opacity = String(walkerOpacity);
+        if (walkerFlame) walkerFlame.style.opacity = String(flameOpacity);
         if (warkoBubble && !warkoBubble.hidden) {
           const shift = walkerX < 100 ? 50 : walkerX > window.innerWidth - 190 ? -50 : 0;
           warkoBubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
