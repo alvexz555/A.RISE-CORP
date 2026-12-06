@@ -68,7 +68,8 @@
     "Eu sou pequeno, mas meu universo é enorme. 🦖",
     "Conheça INEVITÁVEL antes de todo mundo. 🐗",
     "Aprenda hitbox em tempo real. 📚",
-    "RITMO nascendo, sua rotina em modo RPG. 👾"
+    "RITMO nascendo, sua rotina em modo RPG. 👾",
+    "Gostou do universo? Ajuda a manter ele vivo. 💪"
   ];
 
   let processingTimer = null;
@@ -391,7 +392,8 @@
         "Já conheceu o catálogo PXT? 🎧": "https://alvexz555.github.io/for-PXT.COM.BR/",
         "Aprenda hitbox em tempo real. 📚": "https://alvexz555.github.io/A.RISE-CORP/projetos/hitbox-lab/",
         "RITMO nascendo, sua rotina em modo RPG. 👾": "https://alvexz555.github.io/RITMO/",
-        "Aceito pagamentos em folhas. 🍃": "#apoio"
+        "Aceito pagamentos em folhas. 🍃": "#apoio",
+        "Gostou do universo? Ajuda a manter ele vivo. 💪": "#apoio"
       };
       let warkoCurrentLink = null;
       let warkoBubbleTimer = null;
