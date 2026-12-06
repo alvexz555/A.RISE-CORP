@@ -178,6 +178,7 @@
     if (warkoPage) warkoPage.hidden = true;
     portfolio.hidden = false;
     window.scrollTo(0, 0);
+    updateHeroWalkerVisibility();
     const heading = portfolio.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
@@ -199,12 +200,24 @@
     const heroVideo = document.querySelector("[data-warko-hero-video]");
     if (heroVideo) { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); }
     window.scrollTo(0, 0);
+    updateHeroWalkerVisibility();
     const heading = warkoPage.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
       heading.focus();
     }
   }
+
+  // Na aba do mascote o mini warko some enquanto o video do heroi esta
+  // visivel (topo da pagina) e volta quando a pessoa desce a pagina.
+  function updateHeroWalkerVisibility() {
+    if (!warkoWalker || !warkoPage) return;
+    if (warkoPage.hidden) { warkoWalker.style.display = ""; return; }
+    const heroVideo = document.querySelector("[data-warko-hero-video]");
+    const heroBottom = heroVideo ? heroVideo.getBoundingClientRect().bottom : 400;
+    warkoWalker.style.display = heroBottom > 0 ? "none" : "";
+  }
+  window.addEventListener("scroll", updateHeroWalkerVisibility, { passive: true });
 
   function legacyCopy(text) {
     const input = document.createElement("textarea");
