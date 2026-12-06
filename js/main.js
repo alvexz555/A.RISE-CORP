@@ -382,15 +382,16 @@
       // que todas ja apareceram o baralho e embaralhado de novo. O timer
       // anterior e cancelado a cada clique, pra nao sumir no meio da
       // leitura, e o balao fica 4,5s.
-      // CTA do balao: so a frase do INEVITAVEL leva pra algum lugar.
-      // Clicar no balao abre o site do projeto; clicar no warko continua
-      // as frases normalmente.
+      // CTA do balao: as frases com link levam pra algum lugar.
+      // Clicar no balao abre o site do projeto (ou a aba de apoio, no
+      // caso do "#apoio"); clicar no warko continua as frases normalmente.
       const warkoPhraseLinks = {
         "Conheça INEVITÁVEL antes de todo mundo. 🐗": "https://alvexz555.github.io/inevitavel-site/",
         "Já jogou ON RED hoje? 🎮": "https://playgama.ai/play/mcg3gx7hgipnkt",
         "Já conheceu o catálogo PXT? 🎧": "https://alvexz555.github.io/for-PXT.COM.BR/",
         "Aprenda hitbox em tempo real. 📚": "https://alvexz555.github.io/A.RISE-CORP/projetos/hitbox-lab/",
-        "RITMO nascendo, sua rotina em modo RPG. 👾": "https://alvexz555.github.io/RITMO/"
+        "RITMO nascendo, sua rotina em modo RPG. 👾": "https://alvexz555.github.io/RITMO/",
+        "Aceito pagamentos em folhas. 🍃": "#apoio"
       };
       let warkoCurrentLink = null;
       let warkoBubbleTimer = null;
@@ -421,6 +422,14 @@
         warkoBubble.addEventListener("click", (event) => {
           if (!warkoCurrentLink) return;
           event.stopPropagation();
+          if (warkoCurrentLink.charAt(0) === "#") {
+            openPortfolio();
+            window.setTimeout(() => {
+              const support = document.querySelector(".portfolio-support");
+              if (support) support.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 60);
+            return;
+          }
           window.open(warkoCurrentLink, "_blank", "noopener");
         });
       }
