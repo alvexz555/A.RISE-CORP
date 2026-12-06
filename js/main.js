@@ -346,13 +346,33 @@
       // Fora disso ele fica parado onde esta. Na volta pro inicio nao ha
       // deslizamento: ele some em chamas no fim do video e ressurge em
       // chamas no comeco, ja na esquerda.
+      // No computador ele andava rapido demais: o movimento e travado na
+      // janela de caminhada do video (0.8-4.2s = 3.4s) e o JS mapeava essa
+      // janela pra tela INTEIRA. No celular (~400px) isso da ~100px/s e as
+      // pernas acompanham; no computador (1920px) da ~540px/s e ele desliza.
+      // Fix: no desktop ele avanca so ~420px por loop (mesma velocidade do
+      // celular) e continua de onde parou no proximo loop, atravessando a
+      // tela em varios loops. E ele tem poder de teletransporte: de vez em
+      // quando (~30% por loop) ele pula um passo extra pra frente, e quando
+      // termina a travessia ele volta pra esquerda num salto so. Nos dois
+      // casos a chama cresce (1.6x) nas janelas de sumir/ressurgir, pra ler
+      // como poder, nao como bug. O video nao muda e continua sincronizado;
+      // no celular nada muda.
+      let walkerBaseX = 0;
+      let walkerLoopAdvanced = false;
+      let walkerTeleporting = false;
+      const WALK_ADVANCE = 420;
+      const WALK_HOP_CHANCE = 0.3;
       const moveWalker = () => {
         const t = walkerVideo ? walkerVideo.currentTime || 0 : 0;
         const maxX = Math.max(window.innerWidth - 84, 0);
-        let walkerX = 0;
-        if (t < 0.8) walkerX = 0;
-        else if (t < 4.2) walkerX = maxX * easeInOut((t - 0.8) / 3.4);
-        else walkerX = maxX;
+        const isDesktop = window.innerWidth >= 900;
+        const advance = isDesktop ? Math.min(WALK_ADVANCE, maxX) : maxX;
+        if (walkerBaseX > maxX) walkerBaseX = 0;
+        let walkerX = walkerBaseX;
+        if (t < 0.8) walkerX = walkerBaseX;
+        else if (t < 4.2) walkerX = walkerBaseX + advance * easeInOut((t - 0.8) / 3.4);
+        else walkerX = walkerBaseX + advance;
         // Chamas: 8.8-10s ele e engolido pelo fogo na direita, 0-1.2s ele
         // ressurge do fogo na esquerda. Janela longa de proposito, pra dar
         // tempo de ver o fogo dancando. A chama e filha do walker, entao
@@ -363,15 +383,33 @@
         else if (t < 1.2) { walkerOpacity = Math.min(1, t / 1.2); flameOpacity = Math.max(0, 1 - t / 1.2); }
         warkoWalker.style.transform = "translateX(" + walkerX + "px)";
         if (walkerCanvas) walkerCanvas.style.opacity = String(walkerOpacity);
-        if (walkerFlame) walkerFlame.style.opacity = String(flameOpacity);
+        if (walkerFlame) {
+          walkerFlame.style.opacity = String(flameOpacity);
+          walkerFlame.style.transform = walkerTeleporting ? "translateX(-50%) scale(1.6)" : "";
+        }
         if (warkoBubble && !warkoBubble.hidden) {
           const shift = walkerX < 100 ? 50 : walkerX > window.innerWidth - 190 ? -50 : 0;
           warkoBubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
         }
         drawWalker();
         if (walkerVideo && walkerVideo.currentTime >= 9.95) {
+          // Avanca a base pro proximo loop. No desktop, de vez em quando
+          // (~30%) ele teleporta um passo extra pra frente; e quando o
+          // proximo passo nao caberia mais na tela, ele teleporta de volta
+          // pra esquerda. A trava evita avancar duas vezes no mesmo loop
+          // (o seek pra 0 demora uns frames).
+          if (!walkerLoopAdvanced) {
+            const hop = isDesktop && Math.random() < WALK_HOP_CHANCE;
+            const nextBase = walkerBaseX + advance + (hop ? advance : 0);
+            const resets = nextBase + advance > maxX;
+            walkerTeleporting = isDesktop && (hop || resets);
+            walkerBaseX = resets ? 0 : nextBase;
+            walkerLoopAdvanced = true;
+          }
           walkerVideo.currentTime = 0;
           walkerVideo.play().catch(() => {});
+        } else if (walkerVideo && walkerVideo.currentTime < 9) {
+          walkerLoopAdvanced = false;
         }
         window.requestAnimationFrame(moveWalker);
       };
