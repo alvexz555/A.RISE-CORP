@@ -364,7 +364,9 @@
       // Clicar no balao abre o site do projeto; clicar no warko continua
       // as frases normalmente.
       const warkoPhraseLinks = {
-        "Conheça INEVITÁVEL antes de todo mundo. 🐗": "https://alvexz555.github.io/inevitavel-site/"
+        "Conheça INEVITÁVEL antes de todo mundo. 🐗": "https://alvexz555.github.io/inevitavel-site/",
+        "Já jogou ON RED hoje? 🎮": "https://playgama.ai/play/mcg3gx7hgipnkt",
+        "Já conheceu o catálogo PXT? 🎧": "https://alvexz555.github.io/for-PXT.COM.BR/"
       };
       let warkoCurrentLink = null;
       let warkoBubbleTimer = null;
