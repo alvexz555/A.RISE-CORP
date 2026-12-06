@@ -66,7 +66,8 @@
     "Um universo inteiro cabe em uma ideia. 🌌",
     "Criar, errar, reconstruir e continuar. 🔥",
     "Eu sou pequeno, mas meu universo é enorme. 🦖",
-    "Conheça INEVITÁVEL antes de todo mundo. 🐗"
+    "Conheça INEVITÁVEL antes de todo mundo. 🐗",
+    "Aprenda hitbox em tempo real. 📚"
   ];
 
   let processingTimer = null;
@@ -366,7 +367,8 @@
       const warkoPhraseLinks = {
         "Conheça INEVITÁVEL antes de todo mundo. 🐗": "https://alvexz555.github.io/inevitavel-site/",
         "Já jogou ON RED hoje? 🎮": "https://playgama.ai/play/mcg3gx7hgipnkt",
-        "Já conheceu o catálogo PXT? 🎧": "https://alvexz555.github.io/for-PXT.COM.BR/"
+        "Já conheceu o catálogo PXT? 🎧": "https://alvexz555.github.io/for-PXT.COM.BR/",
+        "Aprenda hitbox em tempo real. 📚": "https://alvexz555.github.io/A.RISE-CORP/projetos/hitbox-lab/"
       };
       let warkoCurrentLink = null;
       let warkoBubbleTimer = null;
