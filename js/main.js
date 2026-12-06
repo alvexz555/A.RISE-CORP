@@ -196,6 +196,8 @@
     experience.hidden = true;
     portfolio.hidden = true;
     warkoPage.hidden = false;
+    const heroVideo = document.querySelector("[data-warko-hero-video]");
+    if (heroVideo) { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); }
     window.scrollTo(0, 0);
     const heading = warkoPage.querySelector("h1");
     if (heading) {
@@ -294,6 +296,11 @@
     journeyButton.addEventListener("click", () => showScreen("journey"));
     copyButton.addEventListener("click", copyPixKey);
     document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
+    const heroVideo = document.querySelector("[data-warko-hero-video]");
+    if (heroVideo) {
+      heroVideo.addEventListener("click", () => { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); });
+      heroVideo.addEventListener("ended", () => { heroVideo.currentTime = 9.9; });
+    }
     document.querySelectorAll("[data-open-portfolio]").forEach((button) => button.addEventListener("click", openPortfolio));
     if (warkoWalker) {
       const walkerVideo = document.querySelector("[data-warko-video]");

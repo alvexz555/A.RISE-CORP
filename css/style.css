@@ -672,6 +672,8 @@ h1 span {
 
 /* warko — aba do mascote (teste) */
 .warko-hero-img{display:block;max-width:280px;width:80%;margin:24px auto;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+.warko-hero-video{display:block;max-width:280px;width:80%;margin:24px auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);cursor:pointer;background:#000}
+.warko-hero-hint{text-align:center;color:var(--muted);font-size:13px;margin:-12px auto 0}
 .warko-intro{max-width:560px;margin:0 auto;text-align:center}
 .warko-link{background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0}
 .warko-inspiration .portfolio-card{margin-bottom:16px}
