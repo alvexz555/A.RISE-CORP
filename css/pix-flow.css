@@ -1219,3 +1219,22 @@
   width: fit-content;
 }
 
+
+
+/* Navegação de retorno do fluxo de apoio */
+.pix-screen-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.pix-screen-actions .pix-button { margin-top: 0; }
+.pix-back-button {
+  margin-top: 26px;
+}
+@media (max-width: 480px) {
+  .pix-screen-actions { gap: 8px; }
+  .pix-screen-actions .pix-button { flex: 1 1 140px; padding-inline: 16px; }
+}
