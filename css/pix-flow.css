@@ -1168,6 +1168,8 @@
 
 /* A.RISE DEVELOP — seção Design e estudo de caso PXT */
 .design-section {
+  width: min(760px, 100%);
+  margin: 0 auto 88px;
   padding: 70px 0 90px;
   border-top: 1px solid var(--border);
   scroll-margin-top: 24px;
@@ -1206,7 +1208,7 @@
 .case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
 @media (max-width: 600px) {
-  .design-section { padding: 52px 0 64px; }
+  .design-section { width: calc(100% - 36px); margin-bottom: 64px; padding: 52px 0 64px; }
   .case-page { width: calc(100% - 36px); }
   .case-hero { padding: 56px 0 38px; }
   .case-section { padding: 46px 0; }
