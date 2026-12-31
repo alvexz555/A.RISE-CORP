@@ -686,7 +686,7 @@ h1 span {
 /* mini warko caminhando pela página */
 .warko-walker{position:fixed;left:0;bottom:12px;z-index:999;width:72px;height:auto;background:transparent;border:0;padding:0;cursor:pointer;will-change:transform}
 .warko-walker canvas{display:block;width:72px;height:auto;border-radius:0;background:transparent}
-.portfolio-warko .portfolio-card{position:relative}
+.portfolio-warko .portfolio-card,.portfolio-warka-card{position:relative}
 .warko-sitter{position:absolute;left:50%;bottom:calc(100% - 22px);transform:translateX(-50%);z-index:3;width:76px;height:90px;background:transparent;border:0;padding:0;cursor:pointer}
 .warko-sitter img{position:absolute;left:0;top:0;width:76px;height:90px;display:block;background:transparent}
 .warko-sitter-body{animation:sitter-bob 3.2s ease-in-out infinite alternate}
