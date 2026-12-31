@@ -663,8 +663,11 @@
     // com fundo transparente de verdade, e as pernas balançam em CSS
     // pra sempre — sem corte, sem reinício, sem parecer vídeo.
     const sitter = document.querySelector("[data-warko-sitter]");
-    const sitterSection = document.querySelector(".portfolio-warko");
-    if (sitter && sitterSection) {
+    const sitterHomeCard = sitter ? sitter.closest(".portfolio-card") : null;
+    const warkaSitterCard = document.querySelector(".portfolio-warka-card");
+    const sitterTargets = [sitterHomeCard, warkaSitterCard].filter(Boolean);
+    let activeSitterCard = sitterHomeCard;
+    if (sitter && sitterHomeCard && sitterTargets.length) {
       const sitterFlame = document.querySelector("[data-warko-sitter-flame]");
       let sitterFade = 0;
       let sitterTarget = 0;
@@ -703,8 +706,15 @@
       };
       syncWarkoSitter = () => {
         if (!portfolio || portfolio.hidden) { setSitter(false); return; }
-        const r = sitterSection.getBoundingClientRect();
-        setSitter(r.bottom > 80 && r.top < window.innerHeight - 80);
+        const visibleCard = sitterTargets.find((card) => {
+          const r = card.getBoundingClientRect();
+          return r.bottom > 80 && r.top < window.innerHeight - 80;
+        });
+        if (visibleCard && visibleCard !== activeSitterCard) {
+          visibleCard.appendChild(sitter);
+          activeSitterCard = visibleCard;
+        }
+        setSitter(Boolean(visibleCard));
       };
       // Falas só do warko sentado (do Júnior, 2026-12-07): sequências
       // fixas, na ordem — algumas só fazem sentido em sequência. O "Rawr"
