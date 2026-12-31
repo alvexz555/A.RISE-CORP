@@ -837,3 +837,24 @@ h1 span {
     letter-spacing: 1.1px;
   }
 }
+
+
+/* Warko sentado acima do status do card WARKA */
+.portfolio-warka-card .warko-sitter {
+  left: auto;
+  right: 34px;
+  transform: none;
+}
+.portfolio-warka-card .warko-sitter.sitter-jump {
+  animation: warka-sitter-jump .55s ease-out;
+}
+@keyframes warka-sitter-jump {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-18px); }
+  60% { transform: translateY(0) scale(1.06,.94); }
+  80% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .portfolio-warka-card .warko-sitter { right: 18px; }
+}
