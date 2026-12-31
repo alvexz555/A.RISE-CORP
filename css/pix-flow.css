@@ -1218,3 +1218,10 @@
   display: flex;
   width: fit-content;
 }
+
+/* Alinha somente o título "Projetos" ao início do texto introdutório */
+.portfolio-projects[aria-labelledby="projects-title"] .portfolio-section-heading {
+  width: min(500px, 100%);
+  margin: 0 auto 22px;
+  padding-left: 15px;
+}
