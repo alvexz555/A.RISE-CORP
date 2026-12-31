@@ -463,6 +463,26 @@
       showScreen("donation");
     });
     journeyButton.addEventListener("click", () => showScreen("journey"));
+    document.querySelectorAll("[data-pix-back]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const destination = button.dataset.pixBack;
+        if (destination === "donation") {
+          showScreen("donation");
+          return;
+        }
+        if (destination === "portfolio" && experience && portfolio) {
+          experience.hidden = true;
+          if (warkoPage) warkoPage.hidden = true;
+          portfolio.hidden = false;
+          updateHeroWalkerVisibility();
+          if (syncWarkoSitter) syncWarkoSitter();
+          window.setTimeout(() => {
+            const support = document.querySelector(".portfolio-support");
+            if (support) support.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 30);
+        }
+      });
+    });
     copyButton.addEventListener("click", copyPixKey);
     document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
     document.querySelectorAll("[data-open-onred]").forEach((button) => button.addEventListener("click", openOnRed));
